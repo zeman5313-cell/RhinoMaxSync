@@ -1,0 +1,58 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v7.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v7.0": {
+      "RhinoMaxSync/1.0.0": {
+        "dependencies": {
+          "RhinoCommon": "8.32.26160.13001"
+        },
+        "runtime": {
+          "RhinoMaxSync.dll": {}
+        }
+      },
+      "Microsoft.Win32.SystemEvents/7.0.0": {},
+      "RhinoCommon/8.32.26160.13001": {
+        "dependencies": {
+          "System.Drawing.Common": "7.0.0"
+        }
+      },
+      "System.Drawing.Common/7.0.0": {
+        "dependencies": {
+          "Microsoft.Win32.SystemEvents": "7.0.0"
+        }
+      }
+    }
+  },
+  "libraries": {
+    "RhinoMaxSync/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Microsoft.Win32.SystemEvents/7.0.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-2nXPrhdAyAzir0gLl8Yy8S5Mnm/uBSQQA7jEsILOS1MTyS7DbmV1NgViMtvV1sfCD1ebITpNwb1NIinKeJgUVQ==",
+      "path": "microsoft.win32.systemevents/7.0.0",
+      "hashPath": "microsoft.win32.systemevents.7.0.0.nupkg.sha512"
+    },
+    "RhinoCommon/8.32.26160.13001": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-CbTRRgCXXQU5CG0AYDLN2FVqmOcYbUij7n2qZhhKyaOz7rrYRFDVF/9eMX1qeolH4c5AY4FaOPEzIc6p/NrP+Q==",
+      "path": "rhinocommon/8.32.26160.13001",
+      "hashPath": "rhinocommon.8.32.26160.13001.nupkg.sha512"
+    },
+    "System.Drawing.Common/7.0.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-KIX+oBU38pxkKPxvLcLfIkOV5Ien8ReN78wro7OF5/erwcmortzeFx+iBswlh2Vz6gVne0khocQudGwaO1Ey6A==",
+      "path": "system.drawing.common/7.0.0",
+      "hashPath": "system.drawing.common.7.0.0.nupkg.sha512"
+    }
+  }
+}
