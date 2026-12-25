@@ -1,4 +1,12 @@
-# RhinoMaxSync
+# RhinoMaxSync v0.2.0
+
+本版更新 MAX 2025 端，原有 v0.1.0 Rhino 插件无需替换。沿用文本缓存，用 C# 直接构建网格、UV 和隐藏边，不合并对象。升级前备份现有脚本和工程，关闭两个软件，按下文安装 MAX 端。监听器显示 `v0.2.0 FastMesh loaded` 表示加速已启用；加载失败时使用旧版导入路径。每 50 个操作及大网格导入前记录序号、图层、GUID 和累计耗时。进度百分比仍按操作数计算。
+
+重新编译加速模块（在解压根目录用 Windows PowerShell，需本机 MAX 2025）：
+
+```powershell
+& "$env:windir\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:library /optimize+ "/reference:$env:ProgramFiles\Autodesk\3ds Max 2025\Autodesk.Max.dll" /out:source\max\RmsFast020.dll source\max\FastMesh.cs
+```
 
 RhinoMaxSync 是一个将 Rhino 模型同步到 Autodesk 3ds Max 2025 的 Windows 插件。Rhino 端导出网格和材质信息，MAX 端通过 MAXScript 导入和更新对应来源的对象。
 

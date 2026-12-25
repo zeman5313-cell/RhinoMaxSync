@@ -22,6 +22,8 @@ struct RhinoMaxBridgeStruct
     processId = 0,
     maxPort = 5040,
     softEdgeFaceLimit = 0,
+    fastMesh = undefined,
+    lastPump = 0,
     progressPumpEvery = 25000,
     syncManagerRows = #(),
     syncManagerPendingSourceId = "",
@@ -985,6 +987,9 @@ struct RhinoMaxBridgeStruct
 
     fn updateSyncProgress percent =
     (
+        local now = timeStamp()
+        if now >= lastPump and now - lastPump < 150 do return false
+        lastPump = now
         local clamped = percent
         if clamped < 0 do clamped = 0
         if clamped > 100 do clamped = 100
@@ -2008,7 +2013,7 @@ struct RhinoMaxBridgeStruct
         objectProgress objectIndex objectCount 90
     ),
 
-    fn createNodeForGuid guid sourceName layerName meshPath xformValue groupKey groupName sourceId sourceLabel preservedNodeName objectIndex objectCount =
+    fn createLegacyMesh meshPath objectIndex objectCount =
     (
         local meshData = readMeshFile meshPath objectIndex objectCount
         if meshData == undefined do return undefined
@@ -2052,8 +2057,27 @@ struct RhinoMaxBridgeStruct
         )
 
         update node
+        node
+    ),
+
+    fn createNodeForGuid guid sourceName layerName meshPath xformValue groupKey groupName sourceId sourceLabel preservedNodeName objectIndex objectCount =
+    (
+        local node = undefined
+        if fastMesh == undefined then node = createLegacyMesh meshPath objectIndex objectCount
+        else (
+            node = mesh vertices:#() faces:#()
+            try (
+                local status = fastMesh.Fill node.handle meshPath
+                if status != "OK" do throw status
+                update node
+            ) catch (
+                delete node
+                throw()
+            )
+        )
+        if node == undefined do return undefined
         objectProgress objectIndex objectCount 70
-        autoHideSoftInternalEdges node 0.995 objectIndex objectCount
+        if softEdgeFaceLimit > 0 do autoHideSoftInternalEdges node 0.995 objectIndex objectCount
         setNodeMetadata node guid sourceName layerName groupKey groupName sourceId sourceLabel preservedNodeName
         assignNodeToRhinoLayer node layerName
         node.transform = matrixFromRhinoField xformValue
@@ -2205,6 +2229,8 @@ struct RhinoMaxBridgeStruct
 
                             objectProgress objectIndex rows.count 10
 
+                            if (mod objectIndex 50)==1 or (getFileSize meshPath)>5000000 do
+                                log ("Import " + (objectIndex as string) + "/" + (rows.count as string) + " " + layerName + " " + guid + " elapsed " + elapsedSecondsText importStartedAt)
                             local imported = undefined
                             try
                             (
@@ -2442,4 +2468,10 @@ struct RhinoMaxBridgeStruct
 
 try(if RhinoMaxBridge != undefined do RhinoMaxBridge.stop())catch()
 RhinoMaxBridge = RhinoMaxBridgeStruct()
-RhinoMaxBridge.start requestedPort:5025
+try (
+    dotNet.loadAssembly ((getFilenamePath (getSourceFileName())) + "RmsFast020.dll")
+    RhinoMaxBridge.fastMesh = dotNetClass "RhinoMaxSync020.FastMesh"
+    RhinoMaxBridge.log "v0.2.0 FastMesh loaded"
+) catch (RhinoMaxBridge.log ("FastMesh unavailable, legacy mode: " + getCurrentException()))
+global RmsFastTestOnly
+if RmsFastTestOnly != true do RhinoMaxBridge.start requestedPort:5025

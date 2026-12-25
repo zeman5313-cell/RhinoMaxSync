@@ -1,0 +1,14 @@
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.pdb
+*.log
+*.3dm
+*.max
+*.rmsmesh
+*.zip
+plugin/*.dll
+plugin/*.rhp
+plugin/*.deps.json

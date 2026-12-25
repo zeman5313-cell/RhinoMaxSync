@@ -60,6 +60,9 @@ $installedBridges = New-Object System.Collections.Generic.List[string]
 foreach ($target in $bridgeTargets) {
     try {
         New-Directory (Split-Path -Parent $target)
+        $fastDll = Join-Path (Split-Path -Parent $target) "RmsFast020.dll"
+        Copy-Item -LiteralPath (Join-Path $packageRoot "source\max\RmsFast020.dll") -Destination $fastDll -Force
+        Unblock-File -LiteralPath $fastDll
         Write-Utf8Bom $target (Get-Content -LiteralPath $bridgeSource -Raw -Encoding UTF8)
         $installedBridges.Add($target)
         Write-Step "Installed bridge: $target"
